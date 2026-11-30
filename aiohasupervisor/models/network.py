@@ -65,6 +65,10 @@ class AuthMethod(StrEnum):
     OPEN = "open"
     WEP = "wep"
     WPA_PSK = "wpa-psk"
+    SAE = "sae"
+    # Reported (never accepted on write) for a stored profile whose auth
+    # method Supervisor doesn't understand, e.g. wpa-eap or owe
+    UNSUPPORTED = "unsupported"
 
 
 class MulticastDnsMode(StrEnum):
