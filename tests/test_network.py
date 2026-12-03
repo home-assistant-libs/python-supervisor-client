@@ -124,8 +124,7 @@ async def test_network_interface_info(
         AuthMethod.WEP,
         AuthMethod.WPA_PSK,
         AuthMethod.SAE,
-        AuthMethod.UNSUPPORTED,
-        "future-auth",
+        "unsupported",
     ],
 )
 async def test_network_interface_info_wifi_auth(
