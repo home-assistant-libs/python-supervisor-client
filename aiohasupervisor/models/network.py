@@ -60,7 +60,12 @@ class WifiMode(StrEnum):
 
 
 class AuthMethod(StrEnum):
-    """AuthMethod type."""
+    """AuthMethod type.
+
+    This is an incomplete list. Supervisor regularly adds new types of auth methods as
+    support is added. Therefore when returning an auth method, it may have a type that
+    is not in this list parsed as strings on older versions of the client.
+    """
 
     OPEN = "open"
     WEP = "wep"
@@ -118,7 +123,7 @@ class Wifi(ResponseData):
     """Wifi model."""
 
     mode: WifiMode
-    auth: AuthMethod
+    auth: AuthMethod | str
     ssid: str
     signal: int | None
 

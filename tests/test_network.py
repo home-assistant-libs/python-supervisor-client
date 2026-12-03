@@ -125,12 +125,15 @@ async def test_network_interface_info(
         AuthMethod.WPA_PSK,
         AuthMethod.SAE,
         AuthMethod.UNSUPPORTED,
+        "future-auth",
     ],
 )
 async def test_network_interface_info_wifi_auth(
-    responses: aiointercept, supervisor_client: SupervisorClient, auth: AuthMethod
+    responses: aiointercept,
+    supervisor_client: SupervisorClient,
+    auth: AuthMethod | str,
 ) -> None:
-    """Test every auth method Supervisor reports for a wifi profile is parsed."""
+    """Test auth methods are parsed, and unknown ones are kept as strings."""
     data = json.loads(load_fixture("network_interface_info.json"))
     data["data"] |= {
         "interface": "wlan0",
@@ -148,7 +151,8 @@ async def test_network_interface_info_wifi_auth(
         body=json.dumps(data),
     )
     result = await supervisor_client.network.interface_info("wlan0")
-    assert result.wifi.auth is auth
+    assert result.wifi.auth == auth
+    assert type(result.wifi.auth) is type(auth)
     assert result.wifi.ssid == "MyNetwork"
     assert result.wifi.signal == 74
 
