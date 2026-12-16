@@ -16,7 +16,12 @@ from aiohasupervisor import (
     SupervisorNotFoundError,
     SupervisorServiceUnavailableError,
 )
-from aiohasupervisor.models import HostFeature, SupervisorState, UpdateType
+from aiohasupervisor.models import (
+    HostFeature,
+    ReloadUpdatesOptions,
+    SupervisorState,
+    UpdateType,
+)
 
 from . import load_fixture
 from .const import SUPERVISOR_URL
@@ -88,15 +93,31 @@ async def test_available_updates(
     assert updates[1].update_type == UpdateType.OS
 
 
+@pytest.mark.parametrize(
+    ("options", "body"),
+    [
+        pytest.param(None, None, id="no-options"),
+        pytest.param(
+            ReloadUpdatesOptions(auto_update_supervisor=False),
+            {"auto_update_supervisor": False},
+            id="no-supervisor-auto-update",
+        ),
+    ],
+)
 async def test_reload_updates(
-    responses: aiointercept, supervisor_client: SupervisorClient
+    responses: aiointercept,
+    supervisor_client: SupervisorClient,
+    options: ReloadUpdatesOptions | None,
+    body: dict[str, bool] | None,
 ) -> None:
     """Test reload updates API."""
     responses.post(f"{SUPERVISOR_URL}/reload_updates", status=200)
-    assert await supervisor_client.reload_updates() is None
+    assert await supervisor_client.reload_updates(options) is None
     assert responses.requests.keys() == {
         ("POST", URL(f"{SUPERVISOR_URL}/reload_updates"))
     }
+    request = responses.requests[("POST", URL(f"{SUPERVISOR_URL}/reload_updates"))][0]
+    assert request.kwargs["json"] == body
 
 
 async def test_refresh_updates(
