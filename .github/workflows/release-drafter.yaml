@@ -8,6 +8,10 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: write
+  pull-requests: read
+
 jobs:
   update_release_draft:
     name: ✏️ Draft release
@@ -15,5 +19,3 @@ jobs:
     steps:
       - name: 🚀 Run Release Drafter
         uses: release-drafter/release-drafter@v8.0.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
