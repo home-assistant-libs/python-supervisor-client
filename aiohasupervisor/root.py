@@ -14,7 +14,12 @@ from .homeassistant import HomeAssistantClient
 from .host import HostClient
 from .ingress import IngressClient
 from .jobs import JobsClient
-from .models.root import AvailableUpdate, AvailableUpdates, RootInfo
+from .models.root import (
+    AvailableUpdate,
+    AvailableUpdates,
+    ReloadUpdatesOptions,
+    RootInfo,
+)
 from .mounts import MountsClient
 from .network import NetworkClient
 from .os import OSClient
@@ -151,12 +156,18 @@ class SupervisorClient:
         result = await self._client.get("info")
         return RootInfo.from_dict(result.data)
 
-    async def reload_updates(self) -> None:
+    async def reload_updates(self, options: ReloadUpdatesOptions | None = None) -> None:
         """Reload updates.
 
         Reload main components update information (OS, Supervisor, Core and plug-ins).
+        Supervisor starts its auto update if a newer version is found, unless
+        auto_update_supervisor is False.
         """
-        await self._client.post("reload_updates", timeout=ClientTimeout(total=300))
+        await self._client.post(
+            "reload_updates",
+            json=options.to_dict() if options else None,
+            timeout=ClientTimeout(total=300),
+        )
 
     async def refresh_updates(self) -> None:
         """Refresh updates.
