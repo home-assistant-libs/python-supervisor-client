@@ -1,54 +1,67 @@
 ---
-change-template: "- #$NUMBER $TITLE @$AUTHOR"
+change-template: "- $CHANGE_REFERENCE $CHANGE_TITLE @$CHANGE_AUTHOR"
 sort-direction: ascending
 
 categories:
+  - type: "pre-include"
+    when:
+      labels:
+        - "breaking-change"
+        - "build"
+        - "chore"
+        - "documentation"
+        - "performance"
+        - "refactor"
+        - "new-feature"
+        - "bugfix"
+        - "dependencies"
+        - "test"
+        - "ci"
+
   - title: ":boom: Breaking Changes"
-    label: "breaking-change"
+    when:
+      label: "breaking-change"
 
   - title: ":wrench: Build"
-    label: "build"
+    when:
+      label: "build"
 
   - title: ":boar: Chore"
-    label: "chore"
+    when:
+      label: "chore"
 
   - title: ":books: Documentation"
-    label: "documentation"
+    when:
+      label: "documentation"
 
   - title: ":sparkles: New Features"
-    label: "new-feature"
+    when:
+      label: "new-feature"
 
   - title: ":zap: Performance"
-    label: "performance"
+    when:
+      label: "performance"
 
   - title: ":recycle: Refactor"
-    label: "refactor"
+    when:
+      label: "refactor"
 
   - title: ":green_heart: CI"
-    label: "ci"
+    when:
+      label: "ci"
 
   - title: ":bug: Bug Fixes"
-    label: "bugfix"
+    when:
+      label: "bugfix"
 
   - title: ":white_check_mark: Test"
-    label: "test"
+    when:
+      label: "test"
 
   - title: ":arrow_up: Dependency Updates"
-    label: "dependencies"
     collapse-after: 1
-
-include-labels:
-  - "breaking-change"
-  - "build"
-  - "chore"
-  - "documentation"
-  - "performance"
-  - "refactor"
-  - "new-feature"
-  - "bugfix"
-  - "dependencies"
-  - "test"
-  - "ci"
+    when:
+      label: "dependencies"
 
 template: |
 
