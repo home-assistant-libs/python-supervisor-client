@@ -80,6 +80,7 @@ class IssueType(StrEnum):
     SYSTEMD_UNIT_FAILED = "systemd_unit_failed"
     UPDATE_FAILED = "update_failed"
     UPDATE_ROLLBACK = "update_rollback"
+    WATCHDOG_RESTART_FAILED = "watchdog_restart_failed"
 
 
 class UnsupportedReason(StrEnum):
@@ -174,6 +175,7 @@ class CheckType(StrEnum):
     MULTIPLE_DATA_DISKS = "multiple_data_disks"
     NETWORK_INTERFACE_IPV4 = "network_interface_ipv4"
     SYSTEMD_UNIT_FAILURE = "systemd_unit_failure"
+    WATCHDOG_RESTART_FAILED = "watchdog_restart_failed"
 
 
 # --- OBJECTS ----
