@@ -92,9 +92,9 @@ async def test_unread_body_releases_connection(
 
 
 @pytest.fixture(name="unix_socket_server")
-async def unix_socket_server_fixture() -> (
-    AsyncGenerator[tuple[Path, list[web.Request]], None]
-):
+async def unix_socket_server_fixture() -> AsyncGenerator[
+    tuple[Path, list[web.Request]]
+]:
     """Serve Supervisor's ping on a Unix socket and record requests made to it."""
     requests: list[web.Request] = []
 
