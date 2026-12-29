@@ -81,7 +81,7 @@ class Response(DataClassORJSONMixin):
     """Response model for all JSON based endpoints."""
 
     result: ResultType
-    data: Any | None = None
+    data: Any = None
     message: str | None = None
     job_id: str | None = None
     error_key: str | None = None

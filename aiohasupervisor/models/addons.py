@@ -171,7 +171,7 @@ class AddonInfoStoreExtFields(ABC):
     class Config(BaseConfig):
         """Mashumaro config options."""
 
-        code_generation_options = [TO_DICT_ADD_BY_ALIAS_FLAG]  # noqa: RUF012
+        code_generation_options = [TO_DICT_ADD_BY_ALIAS_FLAG]  # type: ignore[list-item]  # noqa: RUF012
 
 
 @dataclass(frozen=True)

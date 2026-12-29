@@ -131,7 +131,7 @@ class FreezeOptions(Request):
 class PartialBackupRestoreOptions(ABC):  # noqa: B024
     """PartialBackupRestoreOptions ABC type."""
 
-    addons: set[str] | None = None
+    addons: AddonSet | set[str] | None = None
     folders: set[Folder] | None = None
     homeassistant: bool | None = None
 
@@ -161,8 +161,6 @@ class FullBackupOptions(Request):
 class PartialBackupOptions(FullBackupOptions, PartialBackupRestoreOptions):
     """PartialBackupOptions model."""
 
-    addons: AddonSet | set[str] | None = None
-
 
 @dataclass(frozen=True, slots=True)
 class BackupJob(ResponseData):
@@ -191,12 +189,14 @@ class FullRestoreOptions(Request):
 class PartialRestoreOptions(FullRestoreOptions, PartialBackupRestoreOptions):
     """PartialRestoreOptions model."""
 
+    addons: set[str] | None = None
+
 
 @dataclass(frozen=True, slots=True)
 class UploadBackupOptions(Options):
     """UploadBackupOptions model."""
 
-    location: set[str] = None
+    location: set[str] | None = None
     filename: PurePath | None = None
 
 
@@ -211,7 +211,7 @@ class UploadedBackup(ResponseData):
 class RemoveBackupOptions(Request):
     """RemoveBackupOptions model."""
 
-    location: set[str] = None
+    location: set[str] | None = None
 
 
 @dataclass(frozen=True, slots=True)

@@ -141,7 +141,7 @@ class BackupsClient(_SupervisorComponentClient):
         self, stream: AsyncIterator[bytes], options: UploadBackupOptions | None = None
     ) -> str:
         """Upload backup by stream and return slug."""
-        params = MultiDict()
+        params: MultiDict[str] = MultiDict()
         if options:
             if options.location:
                 for location in options.location:
@@ -171,7 +171,7 @@ class BackupsClient(_SupervisorComponentClient):
         There is no timeout, so a stream which is kept but neither read nor
         closed holds its connection indefinitely.
         """
-        params = MultiDict()
+        params: MultiDict[str] = MultiDict()
         if options and options.location:
             params.add("location", options.location)
 
