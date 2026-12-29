@@ -214,6 +214,14 @@ jobs:
           pre-commit run \
             --show-diff-on-failure --hook-stage manual codespell --all-files
 
+      - name: Register mypy problem matcher
+        run: |
+          echo "::add-matcher::.github/workflows/matchers/mypy.json"
+      - name: Run mypy
+        run: |
+          . venv/bin/activate
+          pre-commit run --hook-stage manual mypy --all-files
+
       - name: Register hadolint problem matcher
         run: |
           echo "::add-matcher::.github/workflows/matchers/hadolint.json"
