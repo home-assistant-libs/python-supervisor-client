@@ -18,6 +18,8 @@ from aiohasupervisor.models import (
     MulticastDnsMode,
     NetworkInterfaceConfig,
     VlanConfig,
+    WifiConfig,
+    WifiMode,
 )
 
 from . import load_fixture
@@ -198,6 +200,37 @@ async def test_network_update_interface(
             "ip6_privacy": "enabled",
         },
         "mdns": "off",
+    }
+
+
+async def test_network_update_interface_wifi(
+    responses: aiointercept, supervisor_client: SupervisorClient
+) -> None:
+    """Test wifi config is sent with the field names Supervisor expects."""
+    responses.post(f"{SUPERVISOR_URL}/network/interface/wlan0/update", status=200)
+    config = NetworkInterfaceConfig(
+        wifi=WifiConfig(
+            mode=WifiMode.INFRASTRUCTURE,
+            auth=AuthMethod.SAE,
+            ssid="MyNetwork",
+            psk="test-password",
+        ),
+    )
+    assert (
+        await supervisor_client.network.update_interface("wlan0", config=config) is None
+    )
+
+    request_key = ("POST", URL(f"{SUPERVISOR_URL}/network/interface/wlan0/update"))
+    assert responses.requests.keys() == {request_key}
+
+    assert len(responses.requests[request_key]) == 1
+    assert responses.requests[request_key][0].kwargs["json"] == {
+        "wifi": {
+            "mode": "infrastructure",
+            "auth": "sae",
+            "ssid": "MyNetwork",
+            "psk": "test-password",
+        },
     }
 
 

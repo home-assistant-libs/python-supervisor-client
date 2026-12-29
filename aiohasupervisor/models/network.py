@@ -200,7 +200,7 @@ class WifiConfig(Request):
     """WifiConfig model."""
 
     mode: WifiMode | None = None
-    method: AuthMethod | None = None
+    auth: AuthMethod | None = None
     ssid: str | None = None
     psk: str | None = None
 
