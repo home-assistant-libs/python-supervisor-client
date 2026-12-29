@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from enum import StrEnum
 
-from .base import ResponseData
+from .base import Options, ResponseData
 
 # --- ENUMS ----
 
@@ -113,3 +113,10 @@ class AvailableUpdates(ResponseData):
     """AvailableUpdates type."""
 
     available_updates: list[AvailableUpdate]
+
+
+@dataclass(frozen=True, slots=True)
+class ReloadUpdatesOptions(Options):
+    """ReloadUpdatesOptions model."""
+
+    auto_update_supervisor: bool | None = None
