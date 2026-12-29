@@ -1,13 +1,5 @@
 ---
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.5.2
-    hooks:
-      - id: ruff
-        args:
-          - --fix
-      - id: ruff-format
-        files: ^((aiohasupervisor|script|tests)/.+)?[^/]+\.(py|pyi)$
   - repo: https://github.com/codespell-project/codespell
     rev: v2.3.0
     hooks:
@@ -52,6 +44,21 @@ repos:
         files: ^(aiohasupervisor|script|tests)/.+\.py$
   - repo: local
     hooks:
+      # Run ruff from the virtual environment, so that its version is only
+      # pinned in pyproject.toml, where Dependabot keeps it up to date.
+      - id: ruff
+        name: ruff
+        entry: script/run-in-env.sh ruff check --force-exclude --fix
+        language: script
+        types_or: [python, pyi]
+        require_serial: true
+      - id: ruff-format
+        name: ruff-format
+        entry: script/run-in-env.sh ruff format --force-exclude
+        language: script
+        types_or: [python, pyi]
+        require_serial: true
+        files: ^((aiohasupervisor|script|tests)/.+)?[^/]+\.(py|pyi)$
       # Run mypy through our wrapper script in order to get the possible
       # pyenv and/or virtualenv activated; it may not have been e.g. if
       # committing from a GUI tool that was not launched from an activated

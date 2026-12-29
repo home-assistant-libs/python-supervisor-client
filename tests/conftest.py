@@ -15,7 +15,7 @@ from .const import SUPERVISOR_URL
 
 
 @pytest.fixture(name="supervisor_client")
-async def client() -> AsyncGenerator[SupervisorClient, None]:
+async def client() -> AsyncGenerator[SupervisorClient]:
     """Return a Supervisor client."""
     async with SupervisorClient(
         SUPERVISOR_URL,
@@ -25,7 +25,7 @@ async def client() -> AsyncGenerator[SupervisorClient, None]:
 
 
 @pytest.fixture(name="responses")
-async def aiointercept_fixture() -> AsyncGenerator[aiointercept, None]:
+async def aiointercept_fixture() -> AsyncGenerator[aiointercept]:
     """Return aiointercept fixture."""
     async with aiointercept(mock_external_urls=True) as mocked_responses:
         yield mocked_responses
